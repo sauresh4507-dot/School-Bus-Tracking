@@ -4,32 +4,39 @@ from marshmallow import fields as f
 
 
 class UserSchema(ma.Schema):
-    class Meta:
-        # Fields to expose
-        fields = ('first_name', 'last_name', 'phone', 'address')
+    first_name = f.Str()
+    last_name = f.Str()
+    phone = f.Str()
+    address = f.Str()
 
 
 class UserLoginSchema(ma.Schema):
-    class Meta:
-        fields = ('email', 'phone', 'api_token', 'user_id')
+    email = f.Str()
+    phone = f.Str()
+    api_token = f.Str()
+    user_id = f.Int()
 
 
 class BasicBusSchema(ma.Schema):
-    class Meta:
-        fields = ('id', 'name', 'vehicle_number')
+    id = f.Int()
+    name = f.Str()
+    vehicle_number = f.Str()
 
 
 class KidProfileSchema(ma.Schema):
-    class Meta:
-        fields = ('id', 'name', 'section', 'photo', 'parent', 'bus')
-
+    id = f.Int()
+    name = f.Str()
+    section = f.Str()
+    photo = f.Str()
     parent = f.Nested(UserSchema)
     bus = f.Nested(BasicBusSchema)
 
 
 class KidsProfileSchema(ma.Schema):
-    class Meta:
-        fields = ('id', 'name', 'section', 'photo')
+    id = f.Int()
+    name = f.Str()
+    section = f.Str()
+    photo = f.Str()
 
 
 # prop to export

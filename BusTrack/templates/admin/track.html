@@ -1,27 +1,38 @@
 <!--html view to hold live status of all active rides-->
 {% extends "layout.html" %}
 {% block content %}
-<script type="text/javascript">
-    // code for maps
-
-        var map = new google.maps.Map(document.getElementById('map');
-        function addMarker(lat,lng,title){
-        var marker = new google.maps.Marker({
-          position: uluru,
-          map: map
-        });
-        }
-
-        // post request for current location
-        $.post('/admin/track',function(data){
-        });
-
-
-
-</script>
 <div class="row" id="map" style="height:400px;width:100%;">
 
 </div>
+<script type="text/javascript">
+    // Google Maps initialization
+    function initMap() {
+        var map = new google.maps.Map(document.getElementById('map'), {
+            zoom: 10,
+            center: {lat: 28.6139, lng: 77.2090} // Delhi coordinates as default
+        });
+        
+        // Store map globally for use in other functions
+        window.busMap = map;
+    }
+    
+    function addMarker(lat, lng, title) {
+        if (window.busMap) {
+            var marker = new google.maps.Marker({
+                position: {lat: lat, lng: lng},
+                map: window.busMap,
+                title: title
+            });
+        }
+    }
+
+    // post request for current location
+    $(document).ready(function() {
+        $.post('/admin/track', function(data) {
+            console.log('Track data received:', data);
+        });
+    });
+</script>
 <script async defer
         src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDBjDWU3qghzMeqgRf0DrWM5WIoKmgkrgo&callback=initMap">
 </script>
